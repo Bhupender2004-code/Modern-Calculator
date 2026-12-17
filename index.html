@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11151d" />
+  <meta name="description" content="A modern, responsive calculator with keyboard support and calculation history." />
+  <title>Nova Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#calculator" aria-label="Nova Calculator home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>nova<span class="brand-light">calc</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="keyboard-hint"><kbd>⌨</kbd> Keyboard ready</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.7 8.7 0 1 0 20.4 15.4Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace" id="calculator" aria-label="Calculator application">
+      <section class="calculator-card" aria-label="Calculator">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">EVERYDAY MATH, SIMPLIFIED</p>
+            <h1>Calculator</h1>
+          </div>
+          <span class="status-dot" title="Ready" aria-label="Calculator ready"></span>
+        </div>
+
+        <div class="display-panel" aria-live="polite" aria-atomic="true">
+          <div class="display-meta">
+            <span id="display-label">YOUR EXPRESSION</span>
+            <button class="copy-button" id="copy-result" type="button" aria-label="Copy current result" title="Copy result">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="expression-line" id="expression-display">0</div>
+          <div class="result-line" id="result-display">0</div>
+          <div class="display-footer">
+            <span id="message" role="status">Ready to calculate</span>
+            <span class="mode-indicator"><span></span> LIVE PREVIEW</span>
+          </div>
+        </div>
+
+        <div class="keypad" id="keypad" aria-label="Calculator keypad">
+          <button class="key key-utility" type="button" data-action="all-clear" aria-label="All clear">AC</button>
+          <button class="key key-utility" type="button" data-action="clear-entry" aria-label="Clear entry">C</button>
+          <button class="key key-utility" type="button" data-action="delete" aria-label="Delete last character">⌫</button>
+          <button class="key key-percent" type="button" data-value="%" aria-label="Percent">%</button>
+
+          <button class="key" type="button" data-value="7">7</button>
+          <button class="key" type="button" data-value="8">8</button>
+          <button class="key" type="button" data-value="9">9</button>
+          <button class="key key-operator" type="button" data-value="/" aria-label="Divide">÷</button>
+
+          <button class="key" type="button" data-value="4">4</button>
+          <button class="key" type="button" data-value="5">5</button>
+          <button class="key" type="button" data-value="6">6</button>
+          <button class="key key-operator" type="button" data-value="*" aria-label="Multiply">×</button>
+
+          <button class="key" type="button" data-value="1">1</button>
+          <button class="key" type="button" data-value="2">2</button>
+          <button class="key" type="button" data-value="3">3</button>
+          <button class="key key-operator" type="button" data-value="-" aria-label="Subtract">−</button>
+
+          <button class="key key-utility" type="button" data-action="sign" aria-label="Toggle positive or negative">+/−</button>
+          <button class="key key-zero" type="button" data-value="0">0</button>
+          <button class="key" type="button" data-value="." aria-label="Decimal point">.</button>
+          <button class="key key-operator" type="button" data-value="+" aria-label="Add">+</button>
+
+          <button class="key key-equals" type="button" data-action="equals" aria-label="Calculate result">=</button>
+        </div>
+
+        <div class="card-bottom">
+          <span><kbd>Enter</kbd> calculate</span>
+          <span><kbd>Esc</kbd> clear</span>
+          <span><kbd>⌫</kbd> delete</span>
+        </div>
+      </section>
+
+      <aside class="history-card" aria-label="Calculation history">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">YOUR RECENT WORK</p>
+            <h2>History</h2>
+          </div>
+          <button class="text-button" id="clear-history" type="button">Clear all</button>
+        </div>
+        <div class="history-list" id="history-list" aria-live="polite">
+          <div class="history-empty" id="history-empty">
+            <span class="history-empty-icon" aria-hidden="true">↗</span>
+            <strong>No calculations yet</strong>
+            <p>Your completed calculations will appear here.</p>
+          </div>
+        </div>
+        <div class="history-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p>Select any result to use it in your next calculation.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="page-footer">
+      <span>Designed for quick, clear calculations.</span>
+      <span>NovaCalc <span class="footer-dot">•</span> Works offline</span>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
